@@ -1,0 +1,67 @@
+UVM_INFO @ 0 ns: reporter [RNTST] Running test rv32i_test...
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 3235 ns: uvm_test_top.env.cov [EDGE_HIT] R-Type Shift operand = 0 first detected at 3225 ns
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 4345 ns: uvm_test_top.env.cov [EDGE_HIT] I-Type Immediate = 2047 first detected at 4335 ns
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 11605 ns: uvm_test_top.env.cov [EDGE_HIT] R-Type Shift operand = 31 first detected at 11595 ns
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 11665 ns: uvm_test_top.env.cov [EDGE_HIT] I-Type Immediate = -2048 first detected at 11655 ns
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 33385 ns: uvm_test_top.env.cov [EDGE_HIT] R-Type Shift operand = 1 first detected at 33375 ns
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 124675 ns: uvm_test_top.env.cov [EDGE_HIT] I-Type Immediate = -1 first detected at 124665 ns
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 293425 ns: uvm_test_top.env.cov [EDGE_HIT] I-Type Immediate = 0 first detected at 293415 ns
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 305725 ns: uvm_test_top.env.cov [EDGE_HIT] I-Type Shift amount = 0 first detected at 305715 ns
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 375205 ns: uvm_test_top.env.cov [EDGE_HIT] I-Type Immediate = 1 first detected at 375195 ns
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 461695 ns: uvm_test_top.env.cov [EDGE_HIT] I-Type Shift amount = 31 first detected at 461685 ns
+UVM_INFO ./tb/tb_rv32i.sv(718) @ 789445 ns: uvm_test_top.env.cov [EDGE_HIT] I-Type Shift amount = 1 first detected at 789435 ns
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 30000030 ns: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ./tb/tb_rv32i.sv(745) @ 30000030 ns: uvm_test_top.env.cov [COV] ****************** Coverage Report ******************
+UVM_INFO ./tb/tb_rv32i.sv(749) @ 30000030 ns: uvm_test_top.env.cov [COV] Overall = 100.0%
+UVM_INFO ./tb/tb_rv32i.sv(753) @ 30000030 ns: uvm_test_top.env.cov [COV] Instruction Coverage = 100.0%
+UVM_INFO ./tb/tb_rv32i.sv(758) @ 30000030 ns: uvm_test_top.env.cov [COV] Edge Case Coverage = 100.0%
+UVM_INFO ./tb/tb_rv32i.sv(763) @ 30000030 ns: uvm_test_top.env.cov [COV] x0 Coverage = 100.0%
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] R-Type Shift operand = 0 : FIRST HIT = 3225 ns
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] R-Type Shift operand = 1 : FIRST HIT = 33375 ns
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] R-Type Shift operand = 31 : FIRST HIT = 11595 ns
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] I-Type Immediate = -2048 : FIRST HIT = 11655 ns
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] I-Type Immediate = -1 : FIRST HIT = 124665 ns
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] I-Type Immediate = 0 : FIRST HIT = 293415 ns
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] I-Type Immediate = 1 : FIRST HIT = 375195 ns
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] I-Type Immediate = 2047 : FIRST HIT = 4335 ns
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] I-Type Shift amount = 0 : FIRST HIT = 305715 ns
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] I-Type Shift amount = 1 : FIRST HIT = 789435 ns
+UVM_INFO ./tb/tb_rv32i.sv(770) @ 30000030 ns: uvm_test_top.env.cov [EDGE_TIME] I-Type Shift amount = 31 : FIRST HIT = 461685 ns
+UVM_INFO ./tb/tb_rv32i.sv(780) @ 30000030 ns: uvm_test_top.env.cov [COV] *****************************************************
+UVM_INFO ./tb/tb_rv32i.sv(477) @ 30000030 ns: uvm_test_top.env.scb [SCB] R/I PASS count = 1000000
+UVM_INFO ./tb/tb_rv32i.sv(481) @ 30000030 ns: uvm_test_top.env.scb [SCB] R/I FAIL count = 0
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 30000030 ns: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 30000030 ns: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   34
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[COV]     6
+[EDGE_HIT]    11
+[EDGE_TIME]    11
+[RNTST]     1
+[SCB]     2
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+
+$finish called from file "/tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time 30000030 ns
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 30000030000 ps
+CPU Time:     69.910 seconds;       Data structure size:   0.6Mb
+Tue Oct 27 12:56:09 2026
