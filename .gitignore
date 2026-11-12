@@ -1,0 +1,12 @@
+build/
+csrc/
+simv*
+*.fsdb
+*.vpd
+*.log
+!docs/uvm_run_summary.log
+ucli.key
+verdiLog/
+novas*
+files.f
+*.daidir/
