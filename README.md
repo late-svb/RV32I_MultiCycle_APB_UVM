@@ -1,6 +1,6 @@
 # RV32I Multi-Cycle CPU + APB Bus + UVM Verification
 
-RISC-V RV32I 명령어를 실행하는 Multi-Cycle CPU를 SystemVerilog로 설계하고, AMBA APB 버스로 BRAM과 연결한 4인 팀 프로젝트(최종 프로젝트)입니다. UVM으로 CPU를 단독 검증해 **랜덤 테스트 1,000,000회 PASS / FAIL 0건, Functional Coverage 100%**를 달성했고, 누적합 프로그램(1 + 2 + … + 10)을 실행해 결과 **55**가 APB를 거쳐 RAM에 저장되는 것을 확인했습니다.
+RISC-V RV32I 명령어를 실행하는 Multi-Cycle CPU를 SystemVerilog로 설계하고, AMBA APB 버스로 BRAM과 연결한 4인 팀 프로젝트(최종 프로젝트)입니다. UVM으로 CPU를 단독 검증해 <b>랜덤 테스트 1,000,000회 PASS / FAIL 0건, Functional Coverage 100%</b>를 달성했고, 누적합 프로그램(1 + 2 + … + 10)을 실행해 결과 **55**가 APB를 거쳐 RAM에 저장되는 것을 확인했습니다.
 
 - **담당 (이도성):** APB Bus 연동 — APB Requester / Completer 설계, BRAM 메모리 맵(MMIO) 구성, APB 쓰기·읽기 동작 검증
 - **팀원 (김도현, 김종윤, 김민):** Multi-Cycle CPU 설계, UVM 검증 환경 구축, 누적합 프로그램 검증
@@ -17,7 +17,7 @@ RISC-V RV32I 명령어를 실행하는 Multi-Cycle CPU를 SystemVerilog로 설�
 2. **CPU (Decode / Execute)** — Control Unit FSM이 명령어 종류에 맞춰 Datapath의 레지스터 파일, ALU, 즉시값 확장기를 제어합니다.
 3. **CPU → APB Requester (Memory 접근)** — Load/Store 명령어는 MEM 상태에서 `transfer`, `bus_addr`, `bus_wdata`, `bus_we`, `itype`을 Requester에 전달하고 `ready`가 올 때까지 기다립니다.
 4. **APB Requester → Completer** — 주소를 해독해 `PSEL`로 장치를 선택하고, SETUP → ACCESS 2단계로 APB 전송을 수행합니다.
-5. **APB Completer (BRAM)** — `itype`에 맞춰 Byte / Half-word / Word 단위로 읽고 쓰며, `PREADY`, `PRDATA`로 응답합니다.
+5. **APB Completer (BRAM)** — 쓰기는 `itype`에 맞춰 Byte / Half-word / Word 단위로, 읽기는 32비트 Word 단위로 처리하며, `PREADY`, `PRDATA`로 응답합니다.
 
 ## 주요 기능
 
@@ -88,7 +88,7 @@ RISC-V RV32I 명령어를 실행하는 Multi-Cycle CPU를 SystemVerilog로 설�
 - **Completer (Memory Mapping)**
   - `0x1000_0000 ~ 0x1000_FFFF`를 BRAM에 할당했습니다.
   - `0x2000_0000` 이후는 GPI, GPO, GPIO, FND, UART 같은 주변장치를 추가할 수 있도록 확장 영역으로 비워 두었습니다. (`PSEL0~6`)
-  - `itype`으로 Byte / Half-word / Word 단위 쓰기를 제어합니다.
+  - `itype`으로 Byte / Half-word / Word 단위 쓰기를 제어합니다. 읽기는 항상 32비트 Word 전체를 돌려줍니다. (`LB`, `LH` 등의 바이트 선택과 부호 확장은 미구현)
 
 | Write Timing | Read Timing |
 | --- | --- |
@@ -101,6 +101,7 @@ RISC-V RV32I 명령어를 실행하는 Multi-Cycle CPU를 SystemVerilog로 설�
 
 - `a`와 `sum`을 0으로 초기화하고, `a`를 1씩 늘리며 `sum`에 더하는 C 코드를 RV32I 어셈블리와 Hex로 변환해 Instruction ROM에 넣었습니다.
 - 지역 변수는 스택 프레임(`0x1000_0xxx`)에 저장되므로 모든 Load/Store가 APB 버스를 거쳐 BRAM에 접근합니다.
+- 저장소의 `rom_code_ex1.mem`은 스택 시작 주소가 `0x200`인 버전입니다. APB 버스에서 실행하려면 스택을 BRAM 영역으로 옮겨야 하므로, 첫 명령어 `20000113`을 `10000137`, `20010113`(`sp = 0x1000_0200`) 두 줄로 바꿉니다.
 
 [![Assembly MMIO](docs/assembly_mmio.png)](docs/assembly_mmio.png)
 
@@ -207,6 +208,8 @@ RV32I_MultiCycle_APB_UVM/
 │   ├── control_unit.sv       # Multi-Cycle FSM
 │   ├── datapath.sv           # reg_file, alu, imm_extend, program_counter
 │   ├── instruction_rom.sv
+│   ├── apb_requester.sv      # APB Requester FSM, address_decoder, apb_mux
+│   ├── apb_ram.sv            # APB Completer (BRAM)
 │   ├── data_memory.sv
 │   └── rom_code*.mem         # 테스트 프로그램 (Hex)
 ├── tb/

@@ -41,13 +41,13 @@ module rv32i_top(
     logic        PSEL6;
     instruction_rom U_INSTR_ROM(.*);
     rv32i_cpu U_RV32_CPU(.*);
-    //apb_requester U_APB_REQUESTER(.*);
-    //apb_bram U_APB_BRAM(
-    //     .*,
-    //     .PSEL(PSEL0),
-    //     .PREADY(PREADY0),
-    //     .PRDATA(PRDATA0)
-    // );
+    apb_requester U_APB_REQUESTER(.*);
+    apb_bram U_APB_BRAM(
+        .*,
+        .PSEL(PSEL0),
+        .PREADY(PREADY0),
+        .PRDATA(PRDATA0)
+    );
     //data_mem U_DATA_MEM(.*);
 endmodule
 
